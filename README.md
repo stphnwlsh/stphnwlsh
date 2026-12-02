@@ -1,10 +1,8 @@
-<!-- November: the Movember banner. The rest of the year: whichever look the mirror agrees with, paper in light mode and navy in dark mode, e.g.
+<!-- November: the Movember banner, linked to movember.com/m/stephenwalsh. The rest of the year: whichever look the mirror agrees with, paper in light mode and navy in dark mode. -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./brand/banners/stubble-navy/stubble-navy-github-readme-1280x320.png">
   <img src="./brand/banners/stubble-paper/stubble-paper-github-readme-1280x320.png" alt="Stephen Walsh. Husband, father, software engineer, mentor, learner, leader." width="100%">
 </picture>
--->
-<a href="https://movember.com/m/stephenwalsh"><img src="./brand/banners/movember/movember-github-readme-1280x320.png" alt="Stephen Walsh is growing a mo for Movember. Please give at movember.com/m/stephenwalsh" width="100%"></a>
 
 ## Hello, I'm Stephen
 
@@ -12,7 +10,7 @@
 
 I'm a software engineering leader in Neenah, Wisconsin, by way of Australia, happiest where leading teams meets staying hands-on in the code. By day I lead a distributed team at Gradera delivering a new multi-tenant product, mostly in .NET, with AI-assisted, spec-driven development as a team practice. After hours I look after Lean Mean Clean Apps, write the odd post about .NET and engineering careers, and grow a questionable moustache every November to raise money for Movember. The rest of the time I'm drinking coffee and trying to balance it all with being a husband and father. Say hi, I don't bite… often.
 
-This November the razor is on holiday while I grow a mo for [Movember](https://movember.com/m/stephenwalsh). I've got more than one reason: my Dad, who won his fight against prostate cancer, my friend Bryan, who's in remission after his, and Derrick and Sean, who went far too soon. If you'd like to help change the face of men's health, every donation counts, and the mo needs all the encouragement it can get.
+Every November the razor goes on holiday while I grow a mo for [Movember](https://movember.com/m/stephenwalsh). I've got more than one reason: my Dad, who won his fight against prostate cancer, my friend Bryan, who's in remission after his, and Derrick and Sean, who went far too soon. If you'd like to help change the face of men's health, every donation counts, and the mo will need all the encouragement it can get next year.
 
 ## What I tinker with
 
