@@ -262,13 +262,13 @@ function sponsorsBanner(look) {
 }
 
 // The Sponsors tier badges and the thank-you card: my navy, avatar, rings and handle chip inside the
-// Lean Mean Clean Apps frame (the five template colours). Each tier lights up more of the rings.
+// Lean Mean Clean Apps frame (the five template colours). Each tier lights up more rings of the SPECTRUM mark.
 const SPECTRUM_FRAME = ['#34D399', '#A78BFA', '#F472B6', '#60A5FA', '#FBBF24'];
 const TIERS = [
-  { key: 'friend', price: '$3 a month', name: 'Friend', line: 'Officially one of the good ones', lit: 1 },
-  { key: 'regular', price: '$10 a month', name: 'Regular', line: 'Your name in a README. Fame!', lit: 2 },
-  { key: 'champion', price: '$25 a month', name: 'Champion', line: 'Gets a say. Uses it wisely.', lit: 3 },
-  { key: 'partner', price: '$100 a month', name: 'Partner', line: 'Your logo and a quarterly chat', lit: 4 },
+  { key: 'friend', price: '$3 a month', name: 'Friend', line: 'Officially one of the good ones', lit: 2 },
+  { key: 'regular', price: '$10 a month', name: 'Regular', line: 'Your name in a README. Fame!', lit: 3 },
+  { key: 'champion', price: '$25 a month', name: 'Champion', line: 'Gets a say. Uses it wisely.', lit: 4 },
+  { key: 'partner', price: '$100 a month', name: 'Partner', line: 'Your logo and a quarterly chat', lit: 5 },
   { key: 'thank-you', price: '$5 once', name: 'Thank you', line: 'A digital high five', lit: 1 },
   { key: 'supporter', price: '$25 once', name: 'Supporter', line: 'Famous for one release', lit: 2 },
   { key: 'backer', price: '$100 once', name: 'Backer', line: 'Famous for three releases', lit: 3 },
@@ -289,11 +289,18 @@ function portrait(look, cx, cy, r) {
 <circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.disc}"/>
 <image href="${img(avatar(look))}" x="${cx - r * 1.1}" y="${cy - r}" width="${r * 2.2}" height="${r * 2.2}" clip-path="url(#disc)"/>`;
 }
-// Four rings around a paper centre, like the SPECTRUM mark. `lit` of them glow in the template colours.
-function levelRings(cx, cy, lit) {
-  const hues = ['#34D399', '#A78BFA', '#F472B6', '#FBBF24'];
-  return [22, 36, 50, 64].map((r, i) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${i < lit ? hues[i] : C.navyRaised}" stroke-width="10"/>`).join('')
-    + `<circle cx="${cx}" cy="${cy}" r="11" fill="${C.paper}"/>`;
+// The real SPECTRUM mark (segments, gaps and all), with only the inner `lit` rings in colour and the rest dimmed.
+// Rings counted from the centre out: 200, 274, 364, 424, 480 in the mark's 1024 grid.
+const SPECTRUM_SVG = readFileSync(at('logos/lmca/org-spectrum.svg'), 'utf8');
+const SPECTRUM_RINGS = [...new Set([...SPECTRUM_SVG.matchAll(/<path d="M[\d.]+ [\d.]+A([\d.]+)/g)].map(m => Number(m[1])))].sort((x, y) => x - y);
+function levelRings(cx, cy, lit, size = 156) {
+  const paths = [...SPECTRUM_SVG.matchAll(/<path d="([^"]+)" fill="([^"]+)"\/>/g)].map(([, d, fill]) => {
+    const ring = SPECTRUM_RINGS.indexOf(Number(/A([\d.]+)/.exec(d)[1]));
+    return `<path d="${d}" fill="${ring < lit ? fill : C.navyRaised}"/>`;
+  }).join('');
+  const centre = /<circle[^>]*\/>/.exec(SPECTRUM_SVG)[0];
+  const k = size / 1024;
+  return `<g transform="translate(${cx - size / 2} ${cy - size / 2}) scale(${k})">${paths}${centre}</g>`;
 }
 function pill(text, x, y, colour, tint) {
   const size = 15, w = Math.round(text.length * size * 0.6 + 24);
@@ -314,7 +321,7 @@ const THANKS_CARD = { w: 720, h: 220 };
 function thanksCard(look) {
   const { w, h } = THANKS_CARD, t = THEMES.navy;
   return framed(w, h, `${portrait(look, 100, h / 2, 58)}
-${levelRings(w - 92, h / 2, 4)}
+${levelRings(w - 100, h / 2, 5, 172)}
 <text x="186" y="66" font-family="Inter" font-weight="600" font-size="20" fill="${t.tagline}">You legend.</text>
 <text x="184" y="112" font-family="Inter" font-weight="700" font-size="44" letter-spacing="-1" fill="${t.ink}">Thank you!</text>
 <text x="187" y="142" font-family="Inter" font-size="18" fill="${t.muted}">The next release lands on the 1st.</text>
