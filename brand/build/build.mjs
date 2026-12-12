@@ -261,6 +261,73 @@ function sponsorsBanner(look) {
 </svg>`;
 }
 
+// The Sponsors tier badges and the thank-you card: my navy, avatar, rings and handle chip inside the
+// Lean Mean Clean Apps frame (the five template colours). Each tier lights up more rings of the SPECTRUM mark.
+const SPECTRUM_FRAME = ['#34D399', '#A78BFA', '#F472B6', '#60A5FA', '#FBBF24'];
+const TIERS = [
+  { key: 'friend', price: '$3 a month', name: 'Friend', line: 'Officially one of the good ones', lit: 2 },
+  { key: 'regular', price: '$10 a month', name: 'Regular', line: 'Your name in a README. Fame!', lit: 3 },
+  { key: 'champion', price: '$25 a month', name: 'Champion', line: 'Gets a say. Uses it wisely.', lit: 4 },
+  { key: 'partner', price: '$100 a month', name: 'Partner', line: 'Your logo and a quarterly chat', lit: 5 },
+  { key: 'thank-you', price: '$5 once', name: 'Thank you', line: 'A digital high five', lit: 1 },
+  { key: 'supporter', price: '$25 once', name: 'Supporter', line: 'Famous for one release', lit: 2 },
+  { key: 'backer', price: '$100 once', name: 'Backer', line: 'Famous for three releases', lit: 3 },
+];
+function framed(w, h, inner) {
+  const f = 10, stops = SPECTRUM_FRAME.map((c, i) => `<stop offset="${i / (SPECTRUM_FRAME.length - 1)}" stop-color="${c}"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+<defs><linearGradient id="frame" x1="0" y1="0" x2="1" y2="0.35">${stops}</linearGradient>
+<clipPath id="card"><rect x="${f}" y="${f}" width="${w - f * 2}" height="${h - f * 2}" rx="16"/></clipPath></defs>
+<rect width="${w}" height="${h}" rx="24" fill="url(#frame)"/>
+<g clip-path="url(#card)"><rect width="${w}" height="${h}" fill="${C.navy}"/>${inner}</g>
+</svg>`;
+}
+function portrait(look, cx, cy, r) {
+  const t = THEMES.navy;
+  const rings = [1.3, 1.65, 2.0].map((k, i) => `<circle cx="${cx}" cy="${cy}" r="${r * k}" fill="none" stroke="${t.ring}" stroke-opacity="${0.10 - i * 0.025}" stroke-width="2"/>`).join('');
+  return `${rings}<clipPath id="disc"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.disc}"/>
+<image href="${img(avatar(look))}" x="${cx - r * 1.1}" y="${cy - r}" width="${r * 2.2}" height="${r * 2.2}" clip-path="url(#disc)"/>`;
+}
+// The real SPECTRUM mark (segments, gaps and all), with only the inner `lit` rings in colour and the rest dimmed.
+// Rings counted from the centre out: 200, 274, 364, 424, 480 in the mark's 1024 grid.
+const SPECTRUM_SVG = readFileSync(at('logos/lmca/org-spectrum.svg'), 'utf8');
+const SPECTRUM_RINGS = [...new Set([...SPECTRUM_SVG.matchAll(/<path d="M[\d.]+ [\d.]+A([\d.]+)/g)].map(m => Number(m[1])))].sort((x, y) => x - y);
+function levelRings(cx, cy, lit, size = 156) {
+  const paths = [...SPECTRUM_SVG.matchAll(/<path d="([^"]+)" fill="([^"]+)"\/>/g)].map(([, d, fill]) => {
+    const ring = SPECTRUM_RINGS.indexOf(Number(/A([\d.]+)/.exec(d)[1]));
+    return `<path d="${d}" fill="${ring < lit ? fill : C.navyRaised}"/>`;
+  }).join('');
+  const centre = /<circle[^>]*\/>/.exec(SPECTRUM_SVG)[0];
+  const k = size / 1024;
+  return `<g transform="translate(${cx - size / 2} ${cy - size / 2}) scale(${k})">${paths}${centre}</g>`;
+}
+function pill(text, x, y, colour, tint) {
+  const size = 15, w = Math.round(text.length * size * 0.6 + 24);
+  return `<rect x="${x}" y="${y}" width="${w}" height="30" rx="15" fill="${tint}"/>
+<text x="${x + 12}" y="${y + 20}" font-family="JetBrains Mono" font-weight="600" font-size="${size}" fill="${colour}">${esc(text)}</text>`;
+}
+const SPONSOR_CARD = { w: 640, h: 200 };
+function tierCard(look, tier) {
+  const { w, h } = SPONSOR_CARD, t = THEMES.navy;
+  if (inkRight(tier.line, 18) > 290) throw new Error(`Sponsors tier line too long: ${tier.line}`);
+  return framed(w, h, `${portrait(look, 96, h / 2, 54)}
+${levelRings(w - 92, h / 2, tier.lit)}
+<text x="180" y="72" font-family="Inter" font-weight="600" font-size="20" fill="${t.tagline}">${esc(tier.price)}</text>
+<text x="178" y="120" font-family="Inter" font-weight="700" font-size="44" letter-spacing="-1" fill="${t.ink}">${esc(tier.name)}</text>
+<text x="181" y="150" font-family="Inter" font-size="18" fill="${t.muted}">${esc(tier.line)}</text>`);
+}
+const THANKS_CARD = { w: 720, h: 220 };
+function thanksCard(look) {
+  const { w, h } = THANKS_CARD, t = THEMES.navy;
+  return framed(w, h, `${portrait(look, 100, h / 2, 58)}
+${levelRings(w - 100, h / 2, 5, 172)}
+<text x="186" y="66" font-family="Inter" font-weight="600" font-size="20" fill="${t.tagline}">You legend.</text>
+<text x="184" y="112" font-family="Inter" font-weight="700" font-size="44" letter-spacing="-1" fill="${t.ink}">Thank you!</text>
+<text x="187" y="142" font-family="Inter" font-size="18" fill="${t.muted}">The next release lands on the 1st.</text>
+${pill('stphnwlsh.dev', 187, 160, C.blueOnDark, 'rgba(124,169,212,0.14)')}${pill('leanmeanclean.dev', 349, 160, '#8DBA5A', 'rgba(141,186,90,0.14)')}`);
+}
+
 const render = (svg, file, width) => writeFileSync(file, new Resvg(svg, {
   font: fontOpts,
   fitTo: width ? { mode: 'width', value: width } : { mode: 'original' },
@@ -282,6 +349,11 @@ for (const theme of ['navy', 'paper', 'movember']) render(mediumHeader(theme), a
 
 mkdirSync(at('banners/sponsors'));
 for (const look of LOOKS.filter(l => l !== 'movember')) render(sponsorsBanner(look), at(`banners/sponsors/sponsors-${look}-1280x256.png`), SPONSORS.w * 2);
+for (const look of LOOKS.filter(l => l !== 'movember')) {
+  const dir = `banners/sponsors/${look}`; mkdirSync(at(dir));
+  for (const tier of TIERS) render(tierCard(look, tier), at(`${dir}/tier-${tier.key}-640x200.png`), SPONSOR_CARD.w * 2);
+  render(thanksCard(look), at(`${dir}/thank-you-720x220.png`), THANKS_CARD.w * 2);
+}
 
 fresh('movember-posts');
 for (const [key, p] of Object.entries(POSTS)) render(post(key, p), at(`movember-posts/movember-${key}.png`));
