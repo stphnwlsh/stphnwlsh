@@ -66,65 +66,103 @@ Number of monthly sponsors: **5**.
 
 ## Monthly tiers
 
-Every tier is a gift, not a product, so the copy thanks people rather than listing perks. GitHub has no field for a tier's name, so each description opens with a badge that carries it, and every welcome message opens with the thank-you card. Both fields take Markdown and stop at 750 characters. The rings light up as the tiers go up. Swap `stubble` in the image links for whichever look is current. The badges are built by `build/build.mjs` into `banners/sponsors/<look>/`.
+Every tier is a gift, not a product, so the copy thanks people rather than listing perks. GitHub has no field for a tier's name, so each description opens with a badge that carries it, and every welcome message opens with the thank-you card. Both fields take Markdown (bold, lists and emoji all work) and stop at 750 characters. The rings light up as the tiers go up. Swap `stubble` in the image links for whichever look is current. The badges are built by `build/build.mjs` into `banners/sponsors/<look>/`.
 
 ### $3 a month: Friend
 
 > <img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/tier-friend-640x200.png" width="320" alt="Friend, $3 a month">
 >
-> A small monthly gift that says "keep going". Thank you, it genuinely helps.
+> A small monthly gift that says **"keep going"** 💙
+>
+> Thank you, it genuinely helps.
 
 Welcome message:
 
 > <img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/thank-you-720x220.png" width="360" alt="Thank you!">
 >
-> Thank you for backing Lean Mean Clean Apps! It genuinely helps. I send a short update when each release goes out on the 1st, and you're welcome to reply any time with an idea for the templates.
+> **Thank you for backing Lean Mean Clean Apps!** 🎉 It genuinely helps.
+>
+> - 📦 A short update lands when each release goes out on the 1st
+> - 💬 Reply any time with an idea for the templates
 
 ### $10 a month: Regular
 
 > <img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/tier-regular-640x200.png" width="320" alt="Regular, $10 a month">
 >
-> A regular gift that helps cover the time behind every monthly release. With your OK, I'll add your name to the thank-you list.
+> A **regular gift** that helps cover the time behind every monthly release 🗓️
+>
+> With your OK, I'll add your name to the **thank-you list** 🙌
 
 Welcome message:
 
 > <img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/thank-you-720x220.png" width="360" alt="Thank you!">
 >
-> Thank you, that's a lovely thing to do! If you're happy for your name to go on the thank-you list, reply and let me know. If not, no worries at all.
+> **Thank you, that's a lovely thing to do!** 🙌
+>
+> Happy for your name to go on the thank-you list? Just reply and let me know. If not, no worries at all 😊
 
 ### $25 a month: Champion
 
 > <img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/tier-champion-640x200.png" width="320" alt="Champion, $25 a month">
 >
-> A generous monthly gift for people who really rate the templates. I'd love to hear what you'd like to see next, any time.
+> A **generous monthly gift** for people who really rate the templates ⭐
+>
+> I'd love to hear what you'd like to see next, any time 💬
 
 Welcome message:
 
 > <img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/thank-you-720x220.png" width="360" alt="Thank you!">
 >
-> Thank you, that's genuinely generous! Reply any time with what you'd like to see in the templates. I read every one, even if not every idea makes it in.
+> **Thank you, that's genuinely generous!** ⭐
+>
+> Reply any time with what you'd like to see in the templates. I read every one 👀, even if not every idea makes it in.
 
 ### $100 a month: Partner
 
 > <img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/tier-partner-640x200.png" width="320" alt="Partner, $100 a month">
 >
-> For companies that use the templates and want to give back. With your OK, your logo goes on the thank-you list.
+> For **companies** that use the templates and want to give back 🤝
+>
+> With your OK, your **logo** goes on the thank-you list.
 
 Welcome message:
 
 > <img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/thank-you-720x220.png" width="360" alt="Thank you!">
 >
-> Thank you for giving back to Lean Mean Clean Apps! If you'd like your logo on the thank-you list, reply with an SVG and the link it should point to.
+> **Thank you for giving back to Lean Mean Clean Apps!** 🤝
+>
+> Want your logo on the thank-you list? Reply with:
+>
+> - 🖼️ Your logo, as an SVG
+> - 🔗 The link it should point to
 
 ## One-time tiers
 
 Each description opens with its badge, like the monthly tiers.
 
-| Amount | Name | Badge | Description |
-| --- | --- | --- | --- |
-| $5 | Thank you | `<img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/tier-thank-you-640x200.png" width="320" alt="Thank you, $5 once">` | A one-off thank you. No strings, much appreciated. |
-| $25 | Supporter | `<img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/tier-supporter-640x200.png" width="320" alt="Supporter, $25 once">` | A one-off gift towards the next release. Your name goes on the thank-you list, if you'd like. |
-| $100 | Backer | `<img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/tier-backer-640x200.png" width="320" alt="Backer, $100 once">` | A generous one-off gift. Your name or logo goes on the thank-you list for a few releases. |
+### $5 once: Thank you
+
+> <img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/tier-thank-you-640x200.png" width="320" alt="Thank you, $5 once">
+>
+> A **one-off thank you** 🙏
+>
+> No strings, much appreciated.
+
+### $25 once: Supporter
+
+> <img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/tier-supporter-640x200.png" width="320" alt="Supporter, $25 once">
+>
+> A **one-off gift** towards the next release 📦
+>
+> Your name goes on the thank-you list, if you'd like.
+
+### $100 once: Backer
+
+> <img src="https://raw.githubusercontent.com/stphnwlsh/stphnwlsh/main/brand/banners/sponsors/stubble/tier-backer-640x200.png" width="320" alt="Backer, $100 once">
+>
+> A **generous one-off gift** 🌟
+>
+> Your name or logo goes on the thank-you list for a few releases.
 
 ## When the first sponsor arrives
 
