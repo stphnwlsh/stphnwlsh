@@ -26,7 +26,7 @@ The Sponsors intro takes Markdown, so it opens with the Sponsors banner (me buil
 
 Hello! I'm Steve, a software engineering leader in Neenah, Wisconsin, by way of Australia. For fun, I look after **Lean Mean Clean Apps**, a small family of `dotnet new` templates with a low-ceremony take on Clean Architecture: fewer layers than an onion, more than a sandwich.
 
-## 🧑‍🍳 The templates
+## 📦 The templates
 
 | | Template | Good for |
 | :---: | --- | --- |
@@ -46,7 +46,7 @@ They all share the same Application and Infrastructure layers, so learn one and 
 - **Agents and skills** that teach Claude Code, Copilot or Cursor how we build things, so your AI helpers write code that looks like your team wrote it
 - **Free and MIT licensed**, and it'll stay that way
 
-## ☕ What your sponsorship pays for
+## 💙 What your sponsorship pays for
 
 - **A release on the 1st of every month** with new features and upgrades, and a **maintenance release on the 15th** with fixes and dependency updates
 - **Keeping up with best practice**: new .NET versions, new libraries and better ways of doing things, worked into every template as they land
@@ -66,7 +66,7 @@ Number of monthly sponsors: **5**.
 
 ## Monthly tiers
 
-### $3 a month: Kitchen hand
+### $3 a month: Friend
 
 > A small monthly thank you that helps keep the releases coming. You get my thanks, the Sponsor badge on your profile, and a warm fuzzy feeling at no extra charge.
 
@@ -74,23 +74,23 @@ Welcome message:
 
 > Thank you for backing Lean Mean Clean Apps! I send a short update when each release goes out on the 1st. Reply any time with something you'd like to see in the templates.
 
-### $10 a month: Line cook
+### $10 a month: Regular
 
-> Everything in Kitchen hand, plus your name in the Sponsors section of the docs site and the template READMEs. You'll also get a first look at what's planned for the next release.
-
-Welcome message:
-
-> Thank you, welcome to the line! I'll add your name to the Sponsors list in the next release. If you'd rather stay anonymous, just reply and say so.
-
-### $25 a month: The sous-chef
-
-> Everything in Line cook, plus a vote on what goes into the next release. Tell me which template, feature or fix matters to you and it goes to the top of the list I look at first. (Named after Jacques, the persona our agents work as.)
+> Everything in Friend, plus your name in the Sponsors section of the docs site and the template READMEs. You'll also get a first look at what's planned for the next release.
 
 Welcome message:
 
-> Merci, sous-chef! Reply with the one thing you'd most like in the templates and I'll put it at the top of the list. I can't promise every idea ships, but I'll always tell you why.
+> Thank you, and welcome aboard! I'll add your name to the Sponsors list in the next release. If you'd rather stay anonymous, just reply and say so.
 
-### $100 a month: The kitchen brigade
+### $25 a month: Champion
+
+> Everything in Regular, plus a vote on what goes into the next release. Tell me which template, feature or fix matters to you and it goes to the top of the list I look at first.
+
+Welcome message:
+
+> Thank you, champion! Reply with the one thing you'd most like in the templates and I'll put it at the top of the list. I can't promise every idea ships, but I'll always tell you why.
+
+### $100 a month: Partner
 
 > For companies building on Lean Mean Clean Apps. Your logo goes on the docs site and the template READMEs, and you get a 30-minute call each quarter about how you're using the templates. It's not a support contract, but it is a direct line to the person who wrote them.
 
