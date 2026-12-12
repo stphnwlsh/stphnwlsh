@@ -266,12 +266,12 @@ function sponsorsBanner(look) {
 const SPECTRUM_FRAME = ['#34D399', '#A78BFA', '#F472B6', '#60A5FA', '#FBBF24'];
 const TIERS = [
   { key: 'friend', price: '$3 a month', name: 'Friend', line: 'Officially one of the good ones', lit: 2 },
-  { key: 'regular', price: '$10 a month', name: 'Regular', line: 'Your name in a README. Fame!', lit: 3 },
-  { key: 'champion', price: '$25 a month', name: 'Champion', line: 'Gets a say. Uses it wisely.', lit: 4 },
-  { key: 'partner', price: '$100 a month', name: 'Partner', line: 'Your logo and a quarterly chat', lit: 5 },
+  { key: 'regular', price: '$10 a month', name: 'Regular', line: 'Turns up every month. Legend.', lit: 3 },
+  { key: 'champion', price: '$25 a month', name: 'Champion', line: 'Really rates the templates', lit: 4 },
+  { key: 'partner', price: '$100 a month', name: 'Partner', line: 'Giving back, company style', lit: 5 },
   { key: 'thank-you', price: '$5 once', name: 'Thank you', line: 'A digital high five', lit: 1 },
-  { key: 'supporter', price: '$25 once', name: 'Supporter', line: 'Famous for one release', lit: 2 },
-  { key: 'backer', price: '$100 once', name: 'Backer', line: 'Famous for three releases', lit: 3 },
+  { key: 'supporter', price: '$25 once', name: 'Supporter', line: 'Chipped in for the next release', lit: 2 },
+  { key: 'backer', price: '$100 once', name: 'Backer', line: 'A big one-off. Big thanks.', lit: 3 },
 ];
 function framed(w, h, inner) {
   const f = 10, stops = SPECTRUM_FRAME.map((c, i) => `<stop offset="${i / (SPECTRUM_FRAME.length - 1)}" stop-color="${c}"/>`).join('');
